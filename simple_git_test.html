@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simple Git Test</title>
+  <style>
+    body{font-family: Arial, sans-serif;max-width:700px;margin:40px auto;padding:20px}
+    header{border-bottom:1px solid #ddd;padding-bottom:10px;margin-bottom:16px}
+    button{padding:8px 12px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Simple Git Test</h1>
+    <p>Use this tiny file to practice editing, committing, and pushing to GitHub.</p>
+  </header>
+
+  <main>
+    <label for="name">Your name: </label>
+    <input id="name" placeholder="Type a name and click Save" />
+    <button id="save">Save</button>
+    <p id="output"></p>
+
+    <hr />
+    <p>Try changing the text above, or the title, then run <code>git status</code> to see the changes.</p>
+  </main>
+
+  <script>
+    const input = document.getElementById('name');
+    const out = document.getElementById('output');
+    const btn = document.getElementById('save');
+
+    btn.addEventListener('click', () => {
+      const val = input.value.trim();
+      out.textContent = val ? `Hello, ${val}!` : 'Please enter a name.';
+    });
+  </script>
+</body>
+</html>

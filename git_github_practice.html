@@ -1,0 +1,117 @@
+<!--
+File: git-github-practice.html
+Purpose: Simple HTML file to practice git + GitHub.
+
+Suggested workflow (run in terminal):
+  1. git init
+  2. git add git-github-practice.html
+  3. git commit -m "Add practice HTML"
+  4. Create a repo on GitHub (empty), then:
+     git remote add origin https://github.com/<your-username>/<repo-name>.git
+     git branch -M main
+     git push -u origin main
+
+Try making changes, committing, and pushing again to see the workflow.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Git & GitHub Practice</title>
+  <style>
+    :root{font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    body{max-width:900px;margin:48px auto;padding:24px;background:#f7f7fb;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,50,0.06)}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:1.6rem}
+    .card{background:white;border-radius:10px;padding:16px;margin-top:18px}
+    pre{background:#0b1020;color:#dff0ff;padding:12px;border-radius:8px;overflow:auto}
+    button{padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .btn-primary{background:#0b84ff;color:white}
+    .btn-ghost{background:transparent;border:1px solid #d0d7e6}
+    footer{margin-top:18px;color:#555;font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'><rect rx='6' width='24' height='24' fill='%230b84ff'/><text x='12' y='16' font-family='Arial' font-size='12' text-anchor='middle' fill='white'>git</text></svg>" alt="git logo" width="48" height="48" />
+    <div>
+      <h1>Git & GitHub Practice Page</h1>
+      <div style="color:#555">Make a change below, save, and try committing it with git.</div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Live demo</h2>
+    <p id="status">This text will change when you press the buttons.</p>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn-primary" id="btn-change">Change text</button>
+      <button class="btn-ghost" id="btn-random">Random color</button>
+      <button class="btn-ghost" id="btn-reset">Reset</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What to edit</h2>
+    <p>Open this file in your editor and try one or more of the following:</p>
+    <ul>
+      <li>Edit the text inside &lt;h1&gt; or &lt;p id="status"&gt; and save.</li>
+      <li>Change the styles in the &lt;style&gt; block (colors, spacing).</li>
+      <li>Add a new button that does something with JavaScript.</li>
+    </ul>
+
+    <h3>Example git commands</h3>
+    <pre>
+# initialize repo (if needed)
+git init
+
+# stage and commit
+git add git-github-practice.html
+git commit -m "Add practice HTML"
+
+# connect to GitHub (replace URL)
+git remote add origin https://github.com/USERNAME/REPO.git
+git branch -M main
+git push -u origin main
+    </pre>
+  </section>
+
+  <section class="card">
+    <h2>Quick JS exercises</h2>
+    <ol>
+      <li>Change the message shown when the button is clicked.</li>
+      <li>Make the random color generator apply to the whole page.</li>
+      <li>Log messages to console and inspect them in DevTools.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Tip: make a change, then run <code>git status</code> to see unstaged changes, then <code>git add</code> and <code>git commit</code> to record them.
+  </footer>
+
+  <script>
+    const status = document.getElementById('status');
+    const btnChange = document.getElementById('btn-change');
+    const btnRandom = document.getElementById('btn-random');
+    const btnReset = document.getElementById('btn-reset');
+
+    btnChange.addEventListener('click', () => {
+      const ts = new Date().toLocaleTimeString();
+      status.textContent = 'Updated at ' + ts + ' — try committing this change!';
+    });
+
+    btnRandom.addEventListener('click', () => {
+      const r = Math.floor(Math.random()*200)+30;
+      const g = Math.floor(Math.random()*200)+30;
+      const b = Math.floor(Math.random()*200)+30;
+      document.body.style.background = `rgb(${r}, ${g}, ${b})`;
+    });
+
+    btnReset.addEventListener('click', () => {
+      document.body.style.background = '';
+      status.textContent = 'This text will change when you press the buttons.';
+    });
+  </script>
+</body>
+</html>
